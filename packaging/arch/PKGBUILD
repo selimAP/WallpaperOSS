@@ -1,0 +1,32 @@
+# Builds the package from this checkout:  cd packaging/arch && makepkg -si
+pkgname=wallpapeross-git
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Efficient animated wallpapers for Linux (Plasma, wlroots, X11)"
+arch=('x86_64' 'aarch64')
+url=''
+license=('custom')
+depends=('qt6-base' 'qt6-declarative' 'qt6-shadertools' 'qt6-multimedia' 'qt6-multimedia-ffmpeg'
+         'qt6-wayland' 'libpipewire' 'layer-shell-qt' 'libxcb')
+makedepends=('cmake' 'ninja' 'pkgconf')
+optdepends=('plasma-workspace: KDE Plasma wallpaper plugin'
+            'qt6-webengine: web wallpapers'
+            'intel-media-driver: hardware video decoding on Intel GPUs'
+            'mesa: hardware video decoding on AMD GPUs'
+            'ffmpeg: preview pictures for imported videos')
+provides=('wallpapeross')
+conflicts=('wallpapeross')
+
+build() {
+    cmake -S "$startdir/../.." -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+}
+
+check() {
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}

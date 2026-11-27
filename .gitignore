@@ -1,0 +1,25 @@
+# build output
+build*/
+*.qsb
+packaging/arch/src/
+packaging/arch/pkg/
+*.pkg.tar.*
+*.tar.gz
+compile_commands.json
+
+# local files that may contain private data
+.env
+.env.*
+*.log
+*.key
+*.pem
+.claude/
+CLAUDE.local.md
+
+# editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.user
+*~

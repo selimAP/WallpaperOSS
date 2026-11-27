@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Description": "Animated wallpapers: shader, video, image and web",
+        "Icon": "wallpapeross",
+        "Id": "org.wallpapeross.wallpaper",
+        "Name": "WallpaperOSS",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

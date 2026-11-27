@@ -1,0 +1,32 @@
+{
+  "title": "Aurora Borealis",
+  "description": "Northern lights over mountains and a quiet lake.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Aurora bottom",
+        "value": "#1dffa0",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Aurora top",
+        "value": "#7a45ff",
+        "order": 1
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Intensity",
+        "min": 0.2,
+        "max": 2,
+        "value": 1.0,
+        "order": 2
+      }
+    }
+  }
+}

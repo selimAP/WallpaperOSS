@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WallpaperOSS
+GenericName=Animated Wallpapers
+Comment=Animated desktop wallpapers
+Exec=wallpapeross
+Icon=wallpapeross
+Categories=Utility;Settings;DesktopSettings;
+Keywords=wallpaper;background;animated;

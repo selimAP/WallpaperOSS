@@ -1,0 +1,5 @@
+find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+qt_add_executable(woss-render render.cpp)
+set_target_properties(woss-render PROPERTIES MACOSX_BUNDLE OFF RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+target_link_libraries(woss-render PRIVATE wosscore Qt6::Gui Qt6::GuiPrivate Qt6::Qml Qt6::Quick)
+add_dependencies(woss-render wossengine wallpapers)

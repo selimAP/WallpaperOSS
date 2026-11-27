@@ -1,0 +1,40 @@
+{
+  "title": "Event Horizon",
+  "description": "Black hole with an accretion disk.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Outer disk",
+        "value": "#ff6a1f",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Inner disk",
+        "value": "#ffc27a",
+        "order": 1
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Rotation",
+        "min": 0,
+        "max": 3,
+        "value": 1.0,
+        "order": 2
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Brightness",
+        "min": 0.3,
+        "max": 2,
+        "value": 1.0,
+        "order": 3
+      }
+    }
+  }
+}

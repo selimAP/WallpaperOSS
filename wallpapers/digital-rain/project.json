@@ -1,0 +1,40 @@
+{
+  "title": "Digital Rain",
+  "description": "Falling characters in terminal style.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Character color",
+        "value": "#1fe56a",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Leading character",
+        "value": "#d8ffe6",
+        "order": 1
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Fall speed",
+        "min": 0.2,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 2
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Density",
+        "min": 0,
+        "max": 1,
+        "value": 0.2,
+        "order": 3
+      }
+    }
+  }
+}
