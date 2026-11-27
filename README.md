@@ -1,9 +1,5 @@
 # WallpaperOSS
 
-![WallpaperOSS library](docs/screenshots/library.png)
-
-<p align="center"><img src="docs/synthwave.gif" width="720" alt="Synthwave Sunset live wallpaper"></p>
-
 A free live wallpaper engine for Linux and an independent alternative to Wallpaper Engine on Windows, built with C++ and Qt 6.
 
 I started this project because I wanted a native, lightweight and resource-efficient live wallpaper engine for Linux.
@@ -11,6 +7,11 @@ I started this project because I wanted a native, lightweight and resource-effic
 The project is still in its early stages. My main goal for now is to get everything working while keeping resource usage as low as possible.
 
 Feedback, ideas and contributions are always welcome!
+
+<p align="center">
+  <img src="docs/screenshots/library.png" width="48%" alt="WallpaperOSS library">
+  <img src="docs/synthwave.gif" width="48%" alt="Synthwave Sunset">
+</p>
 
 ## Features
 
@@ -24,30 +25,6 @@ Feedback, ideas and contributions are always welcome!
 - Experimental Wayland and X11 support
 
 The included wallpapers were created with AI assistance. They can be customized, improved and extended with new wallpapers.
-
-## Included wallpapers
-
-<table>
-<tr>
-<td align="center"><img src="wallpapers/aurora/preview.jpg" width="260" alt="Aurora Borealis"><br>Aurora Borealis</td>
-<td align="center"><img src="wallpapers/blackhole/preview.jpg" width="260" alt="Event Horizon"><br>Event Horizon</td>
-<td align="center"><img src="wallpapers/digital-rain/preview.jpg" width="260" alt="Digital Rain"><br>Digital Rain</td>
-</tr>
-<tr>
-<td align="center"><img src="wallpapers/fireflies/preview.jpg" width="260" alt="Firefly Forest"><br>Firefly Forest</td>
-<td align="center"><img src="wallpapers/fluid/preview.jpg" width="260" alt="Liquid Colors"><br>Liquid Colors</td>
-<td align="center"><img src="wallpapers/nebula/preview.jpg" width="260" alt="Deep Space Nebula"><br>Deep Space Nebula</td>
-</tr>
-<tr>
-<td align="center"><img src="wallpapers/neon-rain/preview.jpg" width="260" alt="Neon Rain"><br>Neon Rain</td>
-<td align="center"><img src="wallpapers/ocean/preview.jpg" width="260" alt="Golden Ocean"><br>Golden Ocean</td>
-<td align="center"><img src="wallpapers/snowfall/preview.jpg" width="260" alt="Winter Cabin"><br>Winter Cabin</td>
-</tr>
-<tr>
-<td align="center"><img src="wallpapers/synthwave/preview.jpg" width="260" alt="Synthwave Sunset"><br>Synthwave Sunset</td>
-<td align="center"><img src="wallpapers/visualizer/preview.jpg" width="260" alt="Pulse Visualizer"><br>Pulse Visualizer</td>
-</tr>
-</table>
 
 ## Tested on
 
