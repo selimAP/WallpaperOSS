@@ -1,0 +1,46 @@
+{
+  "title": "Hidden Waterfall",
+  "description": "A waterfall dropping between mossy cliffs into a turquoise pool.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Water",
+        "value": "#7fe3e0",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Moss",
+        "value": "#2f6b45",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Rock",
+        "value": "#1d2830",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Flow",
+        "min": 0.2,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Mist",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

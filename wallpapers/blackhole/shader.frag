@@ -13,14 +13,22 @@ vec3 stars(vec2 p) {
     return col;
 }
 
+// noise on a circle, so there is no seam
+float streaks(float radius, float spin, float offset) {
+    vec2 q = vec2(cos(spin), sin(spin));
+    return vnoise(q * 2.0 + radius * 38.0 + offset) * 0.55 + vnoise(q * 6.0 + radius * 95.0 + offset) * 0.45;
+}
+
 vec3 disk(float radius, float angle) {
     float inner = 0.17, outer = 0.62;
     if (radius < inner || radius > outer)
         return vec3(0.0);
-    float spin = angle + time * param1 * 0.35 / (radius + 0.08);
-    // sample noise on a circle so there is no seam
-    vec2 q = vec2(cos(spin), sin(spin));
-    float streak = vnoise(q * 2.0 + radius * 38.0) * 0.55 + vnoise(q * 6.0 + radius * 95.0) * 0.45;
+    // The inner disk turns faster. Two layers that restart in turn keep this from
+    // winding up into noise after hours of running.
+    float speed = param1 * 0.35 / (radius + 0.08);
+    float first = fract(time / 24.0), second = fract(time / 24.0 + 0.5);
+    float streak = mix(streaks(radius, angle + first * 24.0 * speed, 0.0),
+                       streaks(radius, angle + second * 24.0 * speed, 7.3), abs(first * 2.0 - 1.0));
     float body = smoothstep(inner, inner + 0.03, radius) * pow(smoothstep(outer, inner, radius), 1.6);
     vec3 tint = mix(color2.rgb, color1.rgb, smoothstep(inner, 0.42, radius));
     tint = mix(tint, vec3(1.0, 0.96, 0.9), smoothstep(0.28, inner, radius) * 0.75);

@@ -25,7 +25,7 @@ foreach(project ${projects})
         VERBATIM)
     list(APPEND outputs ${out}/shader.frag.qsb)
 
-    foreach(name project.json preview.jpg)
+    foreach(name project.json preview.jpg scene.jpg aux.png sprites.png)
         if(EXISTS ${dir}/${name})
             add_custom_command(OUTPUT ${out}/${name}
                 COMMAND ${CMAKE_COMMAND} -E copy ${dir}/${name} ${out}/${name}

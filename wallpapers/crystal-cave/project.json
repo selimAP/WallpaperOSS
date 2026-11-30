@@ -1,0 +1,46 @@
+{
+  "title": "Crystal Cave",
+  "description": "Glowing crystals growing in a dark cavern.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Crystals",
+        "value": "#7a6bff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Crystal light",
+        "value": "#4df0e0",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Rock",
+        "value": "#0d0a18",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Glow",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Sparkle",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

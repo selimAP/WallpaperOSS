@@ -23,3 +23,10 @@ CLAUDE.local.md
 *.swp
 *.user
 *~
+
+# downloaded CC0 source assets for tools/scenes
+.asset-cache/
+
+# Python caches
+__pycache__/
+*.pyc

@@ -1,0 +1,46 @@
+{
+  "title": "Circuit City",
+  "description": "A circuit board at night with data packets racing along the traces.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Traces",
+        "value": "#1f9d6c",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Data",
+        "value": "#ffd45c",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Board",
+        "value": "#06150f",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Data traffic",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Speed",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

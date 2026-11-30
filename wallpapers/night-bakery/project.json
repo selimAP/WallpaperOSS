@@ -1,0 +1,46 @@
+{
+  "title": "Night Bakery",
+  "description": "The only lit window on a snowy street.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Warm light",
+        "value": "#ffd58a",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Brick",
+        "value": "#a65a3a",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Winter night",
+        "value": "#2e4a6b",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Snow",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Oven glow",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

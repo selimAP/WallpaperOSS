@@ -1,0 +1,46 @@
+{
+  "title": "Vertical District",
+  "description": "Looking into a neon canyon with bridges and delivery drones.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Magenta",
+        "value": "#ff2a8a",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Cyan",
+        "value": "#21e6ff",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Deep violet",
+        "value": "#160b2e",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Drone traffic",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Windows",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

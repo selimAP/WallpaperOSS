@@ -1,0 +1,46 @@
+{
+  "title": "Last Train Home",
+  "description": "A summer evening at a level crossing above the city.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Horizon",
+        "value": "#ff9e7a",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Sky",
+        "value": "#5b4b8a",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Night",
+        "value": "#1b1f3b",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Train frequency",
+        "min": 0.3,
+        "max": 2,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "City lights",
+        "min": 0,
+        "max": 2,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

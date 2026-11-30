@@ -45,7 +45,7 @@ void mainImage(out vec4 color, in vec2 fragCoord) {
         float fresnel = clamp(0.35 + 0.65 * exp(-dy * 6.0) + slope.y * 0.25, 0.0, 1.0);
         vec3 deep = color2.rgb * 0.16 + vec3(0.004, 0.02, 0.035);
         col = mix(deep, mirror, fresnel);
-        float path = exp(-pow((uv.x - sunPos.x) / (0.035 + dy * 0.45), 2.0));
+        float path = exp(-wSq((uv.x - sunPos.x) / (0.035 + dy * 0.45)));
         float sparkle = smoothstep(0.12, 0.65, slope.y + 0.25 * vnoise(p * 4.0 + t));
         col += color3.rgb * path * sparkle * 0.85;
         col = mix(col, sky(vec2(uv.x, 0.002), sunPos), exp(-dy * 60.0) * 0.8);

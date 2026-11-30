@@ -1,0 +1,47 @@
+{
+  "title": "Campfire Under Stars",
+  "description": "A night camp in the pines with a crackling fire under the Milky Way.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "textures": [
+    "scene.jpg",
+    "aux.png"
+  ],
+  "general": {
+    "properties": {
+      "param2": {
+        "type": "slider",
+        "text": "Flame size",
+        "min": 0,
+        "max": 1.8,
+        "value": 1,
+        "order": 1
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Sparks",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Flicker",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 3
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 4
+      }
+    }
+  }
+}

@@ -226,6 +226,9 @@ QVariantMap Wallpaper::toVariant() const
     const auto url = [](const QString &path) {
         return path.isEmpty() ? QString() : QUrl::fromLocalFile(path).toString();
     };
+    QStringList textureUrls;
+    for (const QString &texture : textures)
+        textureUrls.append(url(texture));
     return {
         {"id", id},
         {"title", title},
@@ -233,6 +236,7 @@ QVariantMap Wallpaper::toVariant() const
         {"source", url(file)},
         {"preview", url(preview)},
         {"description", description},
+        {"textures", textureUrls},
         {"audio", audio},
         {"removable", removable},
         {"supported", supported},
@@ -285,6 +289,14 @@ std::optional<Wallpaper> loadWallpaper(const QString &directory)
 
     const QString userDir = QFileInfo(userWallpaperDir()).canonicalFilePath();
     w.removable = !userDir.isEmpty() && QFileInfo(directory).canonicalFilePath().startsWith(userDir + '/');
+
+    const QJsonArray textures = project.value("textures").toArray();
+    for (qsizetype i = 0; i < std::min<qsizetype>(textures.size(), 3); ++i) {
+        const QString texture = containedFile(directory, textures.at(i).toString());
+        if (texture.isEmpty())
+            w.supported = false;
+        w.textures.append(texture);
+    }
 
     w.properties = parseProperties(project.value("general").toObject().value("properties").toObject());
     for (const QJsonValue &extra : engineProperties(w.type, w.file))

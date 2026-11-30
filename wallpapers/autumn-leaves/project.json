@@ -1,0 +1,48 @@
+{
+  "title": "Autumn Forest",
+  "description": "Low sun in a beech forest while leaves drift down.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ],
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Leaves",
+        "min": 0,
+        "max": 3,
+        "value": 1,
+        "order": 1
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Wind",
+        "min": 0,
+        "max": 3,
+        "value": 1,
+        "order": 2
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Sun rays",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 3
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 4
+      }
+    }
+  }
+}

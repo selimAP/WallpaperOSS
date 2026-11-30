@@ -1,0 +1,46 @@
+{
+  "title": "Constellation Web",
+  "description": "Drifting points that connect to each other and to your cursor.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Points",
+        "value": "#9fd8ff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Cursor links",
+        "value": "#ff9fd0",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Background",
+        "value": "#0a0e1d",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Motion",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Reach",
+        "min": 0.4,
+        "max": 1.6,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

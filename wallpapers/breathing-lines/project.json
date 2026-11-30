@@ -1,0 +1,46 @@
+{
+  "title": "Breathing Lines",
+  "description": "Calm contour lines that slowly breathe.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Accent lines",
+        "value": "#9be7c4",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Lines",
+        "value": "#56636b",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Background",
+        "value": "#101417",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Line count",
+        "min": 0,
+        "max": 1,
+        "value": 0.4,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Breathing",
+        "min": 0,
+        "max": 2,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

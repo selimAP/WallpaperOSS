@@ -1,0 +1,39 @@
+{
+  "title": "Attic Observatory",
+  "description": "A candle-lit attic with a brass telescope under a starry window.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "textures": [
+    "scene.jpg",
+    "aux.png"
+  ],
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Candle flicker",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 1
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Depth parallax",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Dust",
+        "min": 0,
+        "max": 2,
+        "value": 1,
+        "order": 3
+      }
+    }
+  }
+}

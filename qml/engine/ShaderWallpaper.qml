@@ -19,6 +19,22 @@ Item {
         return v === undefined ? 0 : Number(v)
     }
 
+    function textureSource(index) {
+        const list = slot.info ? slot.info.textures : undefined
+        return list && list.length > index ? list[index] : ""
+    }
+
+    // Pre-rendered images of photographic scenes. Unused slots stay empty.
+    component SceneTexture: Image {
+        visible: false
+        smooth: true
+        mipmap: true
+        cache: false
+    }
+    SceneTexture { id: texture0; source: root.textureSource(0) }
+    SceneTexture { id: texture1; source: root.textureSource(1) }
+    SceneTexture { id: texture2; source: root.textureSource(2) }
+
     // Rendering into a smaller texture and upscaling saves most of the GPU time.
     Item {
         anchors.fill: parent
@@ -31,6 +47,9 @@ Item {
             blending: root.slot.opacity < 1
             fragmentShader: root.slot.info ? root.slot.info.source : ""
 
+            property var tex0: texture0
+            property var tex1: texture1
+            property var tex2: texture2
             property real time: root.view.time
             property size resolution: root.pixels
             property point mouse: root.view.mouse

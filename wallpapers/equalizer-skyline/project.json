@@ -1,0 +1,46 @@
+{
+  "title": "Equalizer City",
+  "description": "A night skyline whose towers rise with your music.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": true,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Low",
+        "value": "#2de2ff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "High",
+        "value": "#ff3ea5",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Night",
+        "value": "#090a18",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Audio sensitivity",
+        "min": 0.2,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Glow",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

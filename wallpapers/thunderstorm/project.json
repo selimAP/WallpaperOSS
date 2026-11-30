@@ -1,0 +1,46 @@
+{
+  "title": "Prairie Thunderstorm",
+  "description": "Lightning over an open field with a lonely tree.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Lightning",
+        "value": "#c8d4ff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Storm clouds",
+        "value": "#2c2f4e",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Field",
+        "value": "#2b2a1c",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Lightning",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Rain",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

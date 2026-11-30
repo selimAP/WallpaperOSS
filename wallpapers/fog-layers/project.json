@@ -1,0 +1,46 @@
+{
+  "title": "Fog Layers",
+  "description": "Morning fog flowing through layered mountain ranges.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Dawn",
+        "value": "#f4b6a6",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Sage",
+        "value": "#7fa38f",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Blue grey",
+        "value": "#3b4f63",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Fog drift",
+        "min": 0.0,
+        "max": 3.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Birds",
+        "min": 0.0,
+        "max": 1.0,
+        "value": 0.6,
+        "order": 4
+      }
+    }
+  }
+}

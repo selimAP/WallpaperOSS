@@ -1,0 +1,46 @@
+{
+  "title": "Elastic Dot Field",
+  "description": "A calm grid of dots that bends away from your cursor.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Dots",
+        "value": "#5a6b8c",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Excited",
+        "value": "#ffb454",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Background",
+        "value": "#0e1118",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Dot spacing",
+        "min": 0.5,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Cursor force",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

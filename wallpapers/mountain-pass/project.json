@@ -1,0 +1,46 @@
+{
+  "title": "Mountain Pass 3 AM",
+  "description": "Headlights climbing a foggy serpentine road.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Headlights",
+        "value": "#ddebff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Pine green",
+        "value": "#12332b",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Slate",
+        "value": "#1c2330",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Speed",
+        "min": 0.2,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Fog",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

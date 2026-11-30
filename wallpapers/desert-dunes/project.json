@@ -1,0 +1,46 @@
+{
+  "title": "Golden Dunes",
+  "description": "Soft sand dunes under a wide evening sky.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Sunlit sand",
+        "value": "#f0a35e",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Shadow sand",
+        "value": "#7a3b4a",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Sky",
+        "value": "#5a78b8",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Blowing sand",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Sun height",
+        "min": 0.0,
+        "max": 1.0,
+        "value": 0.5,
+        "order": 4
+      }
+    }
+  }
+}

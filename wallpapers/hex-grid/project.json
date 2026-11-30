@@ -1,0 +1,46 @@
+{
+  "title": "Hex Pulse",
+  "description": "Waves of light travelling across a hexagonal grid, following the cursor.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Pulse",
+        "value": "#2cf0c8",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Accent",
+        "value": "#7a5cff",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Background",
+        "value": "#070b14",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Cell size",
+        "min": 0.4,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Pulse speed",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

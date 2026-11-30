@@ -1,0 +1,46 @@
+{
+  "title": "Lava Lamp Flow",
+  "description": "Warm blobs rising and merging. The cursor attracts them.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Blob",
+        "value": "#ff5d3d",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Blob light",
+        "value": "#ffc94a",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Liquid",
+        "value": "#2a1240",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Speed",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Blob size",
+        "min": 0.5,
+        "max": 1.6,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

@@ -143,7 +143,13 @@ Rectangle {
         modal: true
         title: qsTr("Delete wallpaper?")
         standardButtons: Dialog.Yes | Dialog.Cancel
-        Label { text: pane.wallpaper ? qsTr("“%1” will be permanently deleted.").arg(pane.wallpaper.title) : "" }
+        // A fixed width avoids a binding loop between the dialog and its text in the Breeze style.
+        implicitWidth: 380
+        Label {
+            width: confirmDelete.availableWidth
+            wrapMode: Text.Wrap
+            text: pane.wallpaper ? qsTr("“%1” will be permanently deleted.").arg(pane.wallpaper.title) : ""
+        }
         onAccepted: {
             const error = Store.remove(pane.wallpaper.id)
             if (error)

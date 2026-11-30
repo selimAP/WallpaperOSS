@@ -1,0 +1,52 @@
+{
+  "title": "Paper Waves",
+  "description": "Layered cut paper shaped like rolling waves with soft shadows.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Front",
+        "value": "#12355b",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Back",
+        "value": "#9fd8cb",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Sun",
+        "value": "#ff7f50",
+        "order": 2
+      },
+      "color4": {
+        "type": "color",
+        "text": "Sky",
+        "value": "#f6ead4",
+        "order": 3
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Motion",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 4
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Wave height",
+        "min": 0.3,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 5
+      }
+    }
+  }
+}

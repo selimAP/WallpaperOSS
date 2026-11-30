@@ -1,0 +1,46 @@
+{
+  "title": "Deep Jellyfish",
+  "description": "Glowing jellyfish pulsing through the dark ocean.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Glow one",
+        "value": "#7de3ff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Glow two",
+        "value": "#e27dff",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Deep sea",
+        "value": "#041126",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Pulse speed",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Jellyfish",
+        "min": 0.3,
+        "max": 1.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

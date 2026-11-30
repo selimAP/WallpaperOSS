@@ -1,0 +1,46 @@
+{
+  "title": "Signal Garden",
+  "description": "A rooftop garden of glowing fibre plants that react to music.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": true,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Leaves",
+        "value": "#b6ff4d",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Pulses",
+        "value": "#00c2a8",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Night",
+        "value": "#07131a",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Sway",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Audio sensitivity",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

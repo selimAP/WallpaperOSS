@@ -1,0 +1,46 @@
+{
+  "title": "Ringed Giant",
+  "description": "A banded gas giant with rings and a small moon.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Planet bands",
+        "value": "#d98f5c",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Rings",
+        "value": "#e9d6b4",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Space",
+        "value": "#080a1c",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Rotation",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Ring brightness",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}

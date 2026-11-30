@@ -3,6 +3,7 @@
 #include <QJsonArray>
 #include <QList>
 #include <QString>
+#include <QStringList>
 #include <QVariantMap>
 
 #include <optional>
@@ -17,6 +18,7 @@ struct Wallpaper {
     QString file;    // absolute path of the main file
     QString preview; // absolute path, may be empty
     QString description;
+    QStringList textures; // images a shader samples as tex0..tex2
     bool audio = false;     // wants the audio spectrum
     bool removable = false; // lives in the user's wallpaper directory
     bool supported = false;

@@ -1,0 +1,46 @@
+{
+  "title": "Hologram Terrain",
+  "description": "A rotating holographic mountain map above a projector table.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "color1": {
+        "type": "color",
+        "text": "Hologram",
+        "value": "#4de8ff",
+        "order": 0
+      },
+      "color2": {
+        "type": "color",
+        "text": "Peaks",
+        "value": "#ff7ad9",
+        "order": 1
+      },
+      "color3": {
+        "type": "color",
+        "text": "Room",
+        "value": "#050a12",
+        "order": 2
+      },
+      "param1": {
+        "type": "slider",
+        "text": "Rotation",
+        "min": 0.0,
+        "max": 2.5,
+        "value": 1.0,
+        "order": 3
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Height",
+        "min": 0.2,
+        "max": 1.8,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  }
+}
