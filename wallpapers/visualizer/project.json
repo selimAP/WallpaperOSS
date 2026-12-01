@@ -1,6 +1,6 @@
 {
   "title": "Pulse Visualizer",
-  "description": "Circular visualizer that reacts to your music.",
+  "description": "A sound sculpture of light over a mirror floor, driven by your music.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

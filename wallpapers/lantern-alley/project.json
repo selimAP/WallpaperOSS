@@ -1,0 +1,49 @@
+{
+  "title": "Lantern Alley",
+  "description": "A narrow alley on an autumn evening, with paper lanterns and falling leaves.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Falling leaves",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 1
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Lantern swing",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Mist",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ]
+}

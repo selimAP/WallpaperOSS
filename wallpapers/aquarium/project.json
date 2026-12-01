@@ -1,6 +1,6 @@
 {
   "title": "Calm Aquarium",
-  "description": "A planted tank with swimming fish, rippling light and rising bubbles.",
+  "description": "A planted aquarium with eight kinds of fish at different depths. Fish close to your pointer turn to look at it.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
@@ -14,9 +14,9 @@
       "param1": {
         "type": "slider",
         "text": "Fish",
-        "min": 0,
-        "max": 2,
-        "value": 1,
+        "min": 0.2,
+        "max": 1.0,
+        "value": 1.0,
         "order": 1
       },
       "param2": {

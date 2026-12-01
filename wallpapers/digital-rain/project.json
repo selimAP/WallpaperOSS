@@ -1,6 +1,6 @@
 {
   "title": "Digital Rain",
-  "description": "Falling characters in terminal style.",
+  "description": "Falling columns of glyphs that come alive around your pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

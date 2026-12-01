@@ -1,6 +1,6 @@
 {
   "title": "Liquid Colors",
-  "description": "Calmly flowing color gradients.",
+  "description": "Wet paint folding into itself. Stir it with the pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

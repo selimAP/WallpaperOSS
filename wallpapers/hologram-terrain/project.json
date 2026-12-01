@@ -1,6 +1,6 @@
 {
   "title": "Hologram Terrain",
-  "description": "A rotating holographic mountain map above a projector table.",
+  "description": "A holographic mountain map above a projector table. Turn it with your pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
@@ -42,5 +42,8 @@
         "order": 4
       }
     }
-  }
+  },
+  "textures": [
+    "aux.png"
+  ]
 }

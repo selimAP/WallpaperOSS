@@ -8,6 +8,7 @@ import math
 import os
 import pathlib
 import random
+import subprocess
 import sys
 
 import bpy
@@ -27,6 +28,8 @@ def out_dir(name):
 
 def reset(seed=1):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    _models.clear()  # the meshes were just removed
+    _extents.clear()
     random.seed(seed)
     scene = bpy.context.scene
     scene.world = bpy.data.worlds.new("world")
@@ -60,7 +63,7 @@ def material(name, color=(0.5, 0.5, 0.5), rough=0.5, metal=0.0, emission=None, s
     return mat
 
 
-def pbr(name, scale=1.0, tint=(1, 1, 1), rough_scale=1.0, bump=1.0):
+def pbr(name, scale=1.0, tint=(1, 1, 1), rough_scale=1.0, bump=1.0, relief=0.0):
     """Box mapped PBR material from a downloaded texture set; scale = repeats per meter."""
     base = CACHE / "textures" / name
     mat = bpy.data.materials.new(f"{name}-{len(bpy.data.materials)}")
@@ -95,11 +98,16 @@ def pbr(name, scale=1.0, tint=(1, 1, 1), rough_scale=1.0, bump=1.0):
     rough.inputs[1].default_value = rough_scale
     link(image("rough.jpg", True).outputs[0], rough.inputs[0])
     link(rough.outputs[0], bsdf.inputs["Roughness"])
-    relief = new("ShaderNodeBump")
-    relief.inputs["Strength"].default_value = 0.35 * bump
-    relief.inputs["Distance"].default_value = 0.02
-    link(color.outputs[0], relief.inputs["Height"])
-    link(relief.outputs[0], bsdf.inputs["Normal"])
+    surface = new("ShaderNodeBump")
+    if relief and (base / "disp.jpg").exists():  # the measured height of the surface, `relief` metres deep
+        surface.inputs["Strength"].default_value = 1.0
+        surface.inputs["Distance"].default_value = relief
+        link(image("disp.jpg", True).outputs[0], surface.inputs["Height"])
+    else:
+        surface.inputs["Strength"].default_value = 0.35 * bump
+        surface.inputs["Distance"].default_value = 0.02
+        link(color.outputs[0], surface.inputs["Height"])
+    link(surface.outputs[0], bsdf.inputs["Normal"])
     link(bsdf.outputs[0], out.inputs[0])
     return mat
 
@@ -248,7 +256,16 @@ def model(name, location=(0, 0, 0), rotation_z=0.0, scale=1.0, height=None, only
     return objects
 
 
+_extents = {}
+
+
 def _bounds(data):
+    if data.name not in _extents:  # walking all vertices again for every instance is slow
+        _extents[data.name] = _measure(data)
+    return _extents[data.name]
+
+
+def _measure(data):
     if not data.vertices:
         return [(0, 0, 0)]
     xs, ys, zs = zip(*(v.co for v in data.vertices))
@@ -334,6 +351,74 @@ def haze(size, location, density, color=(1, 1, 1), anisotropy=0.4):
     return obj
 
 
+def text(body, location, size, mat, rotation=(math.pi / 2, 0, 0), extrude=0.008, vertical=False, align="CENTER", mask=(0, 0)):
+    """Lettering as geometry, set upright facing -y. Blender's built-in font also has Japanese."""
+    curve = bpy.data.curves.new("text", "FONT")
+    curve.body = "\n".join(body) if vertical else body
+    curve.size, curve.extrude = size, extrude
+    curve.align_x, curve.align_y = align, "CENTER"
+    if vertical:
+        curve.space_line = 1.02
+    curve.materials.append(mat)
+    obj = link_object("text", curve)
+    obj.location, obj.rotation_euler = location, rotation
+    obj["mask_g"], obj["mask_b"] = float(mask[0]), float(mask[1])
+    return obj
+
+
+_drop_meshes = []
+
+
+def droplets(count, place, sizes=(0.002, 0.009), squash=0.45):
+    """Water on glass as real geometry, so that it bends the light of what is behind it.
+    place() returns a position; the drops lie flat against a pane facing -y."""
+    water = material("water drop", (1, 1, 1), rough=0.0, transmission=1.0, ior=1.33)
+    shapes = []
+    for variant in range(6):
+        rings, sides, verts = 8, 16, []
+        phase = variant * 1.7
+        for j in range(rings + 1):
+            b = j / rings * math.pi
+            for i in range(sides):
+                a = i / sides * math.tau
+                wobble = 1 + 0.18 * math.sin(a * 2 + phase) + 0.1 * math.sin(a * 3 - phase * 2)
+                sag = 1.0 + 0.25 * max(0.0, -math.sin(a)) * (variant % 3) / 2
+                verts.append((math.cos(a) * math.sin(b) * wobble, math.cos(b) * squash,
+                              math.sin(a) * math.sin(b) * wobble * sag))
+        faces = [(j * sides + i, j * sides + (i + 1) % sides, (j + 1) * sides + (i + 1) % sides, (j + 1) * sides + i)
+                 for j in range(rings) for i in range(sides)]
+        data = bpy.data.meshes.new(f"drop{variant}")
+        data.from_pydata(verts, [], faces)
+        for polygon in data.polygons:
+            polygon.use_smooth = True
+        data.materials.append(water)
+        shapes.append(data)
+    for _ in range(count):
+        obj = link_object("drop", random.choice(shapes))
+        r = sizes[0] + (sizes[1] - sizes[0]) * random.random() ** 2.6
+        obj.location, obj.scale = place(), (r, r, r)
+        obj.visible_shadow = False
+        obj["mask_g"], obj["mask_b"] = 0.0, 1.0
+        obj["no_aux"] = True
+
+
+def bloom(name, amount=0.75, threshold=0.72, radius=18):
+    """Soft light spilling round everything bright, as a camera lens would show it."""
+    target = out_dir(name)
+    if DRAFT:
+        target = pathlib.Path(os.environ.get("TMPDIR", "/tmp")) / "scene-drafts" / name
+    ffmpeg = "/opt/homebrew/bin/ffmpeg" if os.path.exists("/opt/homebrew/bin/ffmpeg") else "ffmpeg"
+    scale = 0.375 if DRAFT else 1.0
+    graph = (f"[0]format=gbrp,split=3[a][b][c];"
+             f"[b]colorlevels=rimin={threshold}:gimin={threshold}:bimin={threshold},gblur=sigma={radius * scale}[near];"
+             f"[c]colorlevels=rimin={threshold}:gimin={threshold}:bimin={threshold},gblur=sigma={radius * 4 * scale}:steps=3[wide];"
+             f"[a][near]blend=all_mode=screen:all_opacity={amount}[d];[d][wide]blend=all_mode=screen:all_opacity={amount},format=yuvj444p")
+    temp = target / "bloom.jpg"
+    subprocess.run([ffmpeg, "-v", "error", "-y", "-i", str(target / "scene.jpg"), "-filter_complex", graph, "-q:v", "3",
+                    "-frames:v", "1", "-update", "1", str(temp)], check=True, stdin=subprocess.DEVNULL)
+    temp.replace(target / "scene.jpg")
+
+
 # ---------------------------------------------------------------- rendering
 
 def _use_gpu(scene):
@@ -346,7 +431,7 @@ def _use_gpu(scene):
 
 
 def render(name, samples=256, exposure=0.0, look="AgX - Medium High Contrast",
-           depth_range=(1.0, 20.0), size=(2560, 1440)):
+           depth_range=(1.0, 20.0), size=(2560, 1440), aux_exact=False):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     _use_gpu(scene)
@@ -373,11 +458,11 @@ def render(name, samples=256, exposure=0.0, look="AgX - Medium High Contrast",
     settings.file_format, settings.color_mode, settings.quality = "JPEG", "RGB", 91
     scene.render.filepath = str(target / "scene.jpg")
     bpy.ops.render.render(write_still=True)
-    _render_aux(scene, target, depth_range)
+    _render_aux(scene, target, depth_range, aux_exact)
     print("RENDERED", target)
 
 
-def _render_aux(scene, target, depth_range):
+def _render_aux(scene, target, depth_range, exact=False):
     mat = bpy.data.materials.new("aux")
     tree, new, link = _nodes(mat)
     out = new("ShaderNodeOutputMaterial")
@@ -399,6 +484,8 @@ def _render_aux(scene, target, depth_range):
     for obj in scene.objects:
         if obj.get("volume") or obj.get("no_aux"):
             obj.hide_render = True
+        if obj.get("aux_only"):
+            obj.hide_render = False
     bpy.context.view_layer.material_override = mat
     sky(None)
     scene.camera.data.dof.use_dof = False
@@ -410,6 +497,11 @@ def _render_aux(scene, target, depth_range):
     scene.view_settings.look = "None"
     scene.view_settings.exposure = 0.0
     scene.render.dither_intensity = 0.0
+    if exact:
+        # Masks which store numbers must not be blended at edges: full size, one sharp sample per pixel.
+        scene.render.resolution_x, scene.render.resolution_y = (960, 540) if DRAFT else (2560, 1440)
+        scene.cycles.samples = 1
+        scene.render.filter_size = 0.01
     settings = scene.render.image_settings
     settings.file_format, settings.color_mode = "PNG", "RGB"
     scene.render.filepath = str(target / "aux.png")

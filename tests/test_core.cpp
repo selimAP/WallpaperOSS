@@ -154,6 +154,22 @@ private slots:
         QCOMPARE(wallpaper->values({})["schemecolor"].toString(), QString("#00ff00"));
     }
 
+    void mouseInteractionSwitch()
+    {
+        for (const char *name : {"reacts", "ignores"}) {
+            QDir().mkpath(m_dir.filePath(name));
+            write(QString(name) + "/shader.frag.qsb", "x");
+        }
+        write("reacts/project.json", R"({"type":"shader","file":"shader.frag"})");
+        write("ignores/project.json", R"({"type":"shader","file":"shader.frag","interactive":false})");
+        const auto reacts = woss::loadWallpaper(m_dir.filePath("reacts"));
+        const auto ignores = woss::loadWallpaper(m_dir.filePath("ignores"));
+        QVERIFY(reacts && ignores);
+        QCOMPARE(reacts->values({})["_pointer"].toBool(), true);
+        QCOMPARE(reacts->values({{"_pointer", false}})["_pointer"].toBool(), false);
+        QVERIFY(!ignores->values({}).contains("_pointer"));
+    }
+
     void importShader()
     {
         write("good.frag", "void mainImage(out vec4 c, in vec2 p) { c = vec4(p / iResolution.xy, sin(iTime), 1.0); }");

@@ -2,7 +2,7 @@
 pkgname=wallpapeross-git
 pkgver=0.1.0
 pkgrel=1
-pkgdesc="Efficient animated wallpapers for Linux (Plasma, wlroots, X11)"
+pkgdesc="Efficient animated wallpapers for Linux (Plasma, wlroots, X11), imports 2D Wallpaper Engine scenes"
 arch=('x86_64' 'aarch64')
 url=''
 license=('custom')
@@ -24,9 +24,13 @@ build() {
 }
 
 check() {
-    ctest --test-dir build --output-on-failure
+    # the tests (core, Wallpaper Engine scene import) need no display
+    QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
 }
 
 package() {
     DESTDIR="$pkgdir" cmake --install build
+    # no new runtime dependency: the scene importer and player use Qt only
+    install -Dm644 "$startdir/../../docs/WALLPAPER_ENGINE.md" "$pkgdir/usr/share/doc/wallpapeross/WALLPAPER_ENGINE.md"
+    install -Dm644 "$startdir/../../docs/ASSETS.md" "$pkgdir/usr/share/doc/wallpapeross/ASSETS.md"
 }

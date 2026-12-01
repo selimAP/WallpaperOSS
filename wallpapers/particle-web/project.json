@@ -1,6 +1,6 @@
 {
   "title": "Constellation Web",
-  "description": "Drifting points that connect to each other and to your cursor.",
+  "description": "A web of light in three depths. Your pointer gathers the threads.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

@@ -1,6 +1,6 @@
 {
   "title": "Event Horizon",
-  "description": "Black hole with an accretion disk.",
+  "description": "A black hole bending light, with a swirling accretion disk. Drop matter into it with your pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
@@ -34,7 +34,20 @@
         "max": 2,
         "value": 1.0,
         "order": 3
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0,
+        "max": 2,
+        "value": 1.0,
+        "order": 4
       }
     }
-  }
+  },
+  "textures": [
+    "disk1.png",
+    "disk2.png",
+    "sky.png"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "title": "Deep Scan Radar",
-  "description": "A sweeping radar screen picking up unknown contacts.",
+  "description": "A detailed radar scope with terrain, tracked contacts and instruments. Your pointer measures range.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

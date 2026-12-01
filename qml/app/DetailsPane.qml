@@ -56,6 +56,37 @@ Rectangle {
             opacity: 0.85
         }
 
+        Label {
+            Layout.fillWidth: true
+            visible: pane.wallpaper !== null && pane.wallpaper.compat.length > 0
+            text: pane.wallpaper ? qsTr("Not fully supported:") + "\n• " + pane.wallpaper.compat.slice(0, 6).join("\n• ")
+                                   + (pane.wallpaper.compat.length > 6 ? qsTr("\n• … and %1 more").arg(pane.wallpaper.compat.length - 6) : "") : ""
+            wrapMode: Text.Wrap
+            font.pixelSize: 12
+            opacity: 0.75
+        }
+        Label {
+            Layout.fillWidth: true
+            visible: pane.wallpaper !== null && pane.wallpaper.needsImport
+            text: qsTr("This Wallpaper Engine scene has to be imported first. Import converts it once; the original files stay untouched.")
+            wrapMode: Text.Wrap
+            font.pixelSize: 12
+            opacity: 0.85
+        }
+        Button {
+            Layout.fillWidth: true
+            visible: pane.wallpaper !== null && pane.wallpaper.needsImport
+            text: qsTr("Import scene")
+            highlighted: true
+            onClicked: {
+                const result = Store.importFile(Qt.resolvedUrl("file://" + pane.wallpaper.dir))
+                if (result.error)
+                    pane.app.notify(result.error)
+                else
+                    pane.page.selectedId = result.id
+            }
+        }
+
         RowLayout {
             ComboBox {
                 id: screenBox

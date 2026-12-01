@@ -1,0 +1,49 @@
+{
+  "title": "Tokyo After Midnight",
+  "description": "A rainy side street in a Japanese city at night, full of signs, little shops and wet reflections.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Rain",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 1
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Lanterns in the wind",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Sign flicker",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ]
+}

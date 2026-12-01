@@ -24,6 +24,7 @@ const char *usage = R"(WallpaperOSS - animated wallpapers
   wallpapeross pause | resume | toggle    Control playback
   wallpapeross next                       Next playlist wallpaper
   wallpapeross import <path>              Import a video, image, shader or folder
+  wallpapeross inspect <scene.pkg|folder> Show what of a Wallpaper Engine scene is supported
   wallpapeross remove <id>                Delete an imported wallpaper
   wallpapeross activate                   Enable the plugin on all Plasma desktops
 )";
@@ -125,6 +126,17 @@ int runCommand(const QStringList &arguments)
             return fail(error);
         out() << id << '\n';
         return bumpLibrary();
+    }
+    if (command == "inspect") {
+        if (argument.isEmpty())
+            return fail("Missing path.");
+        QString error;
+        const QStringList lines = woss::inspectScene(argument, &error);
+        if (lines.isEmpty())
+            return fail(error);
+        for (const QString &line : lines)
+            out() << line << '\n';
+        return 0;
     }
     if (command == "remove") {
         QString error;

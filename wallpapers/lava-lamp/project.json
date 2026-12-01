@@ -1,6 +1,6 @@
 {
   "title": "Lava Lamp Flow",
-  "description": "Warm blobs rising and merging. The cursor attracts them.",
+  "description": "A glowing lava lamp on a wooden table. The wax drifts towards your pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

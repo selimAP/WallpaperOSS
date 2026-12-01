@@ -15,8 +15,8 @@ Feedback, ideas and contributions are always welcome!
 
 ## Features
 
-- Animated, video, image and web wallpapers
-- 11 built-in customizable shader wallpapers
+- Animated, video, image and web wallpapers, and 2D Wallpaper Engine scenes (`scene.pkg`, partial support)
+- 45 built-in animated and customizable wallpapers, mouse interaction can be switched off per wallpaper
 - Wallpaper library and playlists
 - Multi-monitor support
 - Adjustable FPS, render resolution and quality
@@ -25,6 +25,8 @@ Feedback, ideas and contributions are always welcome!
 - Experimental Wayland and X11 support
 
 The included wallpapers were created with AI assistance. They can be customized, improved and extended with new wallpapers.
+
+Photographs, textures and 3D models used in some of them are CC0 material from [Poly Haven](https://polyhaven.com); see [docs/ASSETS.md](docs/ASSETS.md).
 
 ## Tested on
 
@@ -61,7 +63,17 @@ If the wallpaper plugin does not appear, restart your desktop session.
 
 ## Compatibility
 
-Compatible Wallpaper Engine video and web wallpaper folders can be imported. Scene wallpapers (`scene.pkg`) are currently not supported.
+Compatible Wallpaper Engine video and web wallpaper folders can be imported.
+
+**Scene wallpapers (`scene.pkg`) are supported in part.** Import a `scene.pkg` or a whole project folder
+(library window: *Import …*, or `wallpapeross import <path>`). The scene is converted once into a small,
+checked format; nothing from the original is executed. 2D scenes with image layers, blend modes, a set
+of common effects, simple particle systems, user properties and mouse parallax play natively, without Wine.
+3D models, lights, sound, SceneScript, custom effect shaders and audio reactivity are **not** supported yet.
+`wallpapeross inspect <scene.pkg>` tells you beforehand what of a scene will work. The honest feature
+table, the security model and the licensing considerations are in
+[docs/WALLPAPER_ENGINE.md](docs/WALLPAPER_ENGINE.md). This part has been tested with scenes built from
+scratch and with damaged files, but not yet with a large collection of real workshop scenes.
 
 Users are responsible for the third-party content they import and use.
 

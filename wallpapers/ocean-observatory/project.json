@@ -1,0 +1,49 @@
+{
+  "title": "Deep Ocean Observatory",
+  "description": "Through the great window of a deep sea station: a whale, sharks, rays and shoals above an old wreck.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Sea life pace",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 1
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Light from above",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Drifting particles",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ]
+}

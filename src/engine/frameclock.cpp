@@ -44,8 +44,12 @@ void FrameClock::setTime(double time)
 
 void FrameClock::advance()
 {
-    // Clamp the step so a suspended machine does not make the animation jump.
-    const double step = std::min(m_elapsed.restart() / 1000.0, 0.25);
+    // Timers fire a little early or late. Moving the picture by those irregular amounts looks like
+    // stutter, so a tick close to its turn advances by exactly one frame.
+    const double elapsed = m_elapsed.restart() / 1000.0;
+    const double frame = 1.0 / m_fps;
+    // Clamp larger steps so a suspended machine does not make the animation jump.
+    const double step = std::abs(elapsed - frame) < frame * 0.4 ? frame : std::min(elapsed, 0.25);
     m_time = std::fmod(m_time + step * m_speed, wrapSeconds);
     emit tick();
 }

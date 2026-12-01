@@ -1,6 +1,6 @@
 {
   "title": "Reactor Core",
-  "description": "A pulsing energy core with rotating segments that react to bass.",
+  "description": "An energy core in a turning steel housing, pulsing with your music.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

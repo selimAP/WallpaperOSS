@@ -1,0 +1,41 @@
+{
+  "title": "Interstellar Voyage",
+  "description": "From the flight deck of a star ship: a living world with drifting clouds, its moons and a far convoy.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Planet turn",
+        "min": 0.0,
+        "max": 4.0,
+        "value": 1.0,
+        "order": 1
+      },
+      "param2": {
+        "type": "slider",
+        "text": "City lights",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      }
+    }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ]
+}

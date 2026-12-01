@@ -1,44 +1,46 @@
 {
   "title": "Moon Bridge",
-  "description": "An arched bridge and its reflection under a huge moon.",
+  "description": "An old stone bridge over a moonlit pond with fireflies. Guide a paper lantern across the water.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
-  "audio": false,
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ],
   "general": {
     "properties": {
-      "color1": {
-        "type": "color",
-        "text": "Moon",
-        "value": "#ffe9c2",
-        "order": 0
-      },
-      "color2": {
-        "type": "color",
-        "text": "Water",
-        "value": "#1d3b5c",
-        "order": 1
-      },
-      "color3": {
-        "type": "color",
-        "text": "Night",
-        "value": "#101433",
-        "order": 2
-      },
       "param1": {
         "type": "slider",
-        "text": "Ripples",
-        "min": 0.0,
+        "text": "Waves",
+        "min": 0,
         "max": 2.0,
-        "value": 1.0,
-        "order": 3
+        "value": 1,
+        "order": 1
       },
       "param2": {
         "type": "slider",
-        "text": "Mist",
-        "min": 0.0,
+        "text": "Fireflies",
+        "min": 0,
         "max": 2.0,
-        "value": 1.0,
+        "value": 1,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Lanterns",
+        "min": 0,
+        "max": 2.0,
+        "value": 1,
+        "order": 3
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0,
+        "max": 2.0,
+        "value": 1,
         "order": 4
       }
     }

@@ -1,0 +1,48 @@
+{
+  "title": "Evening Library",
+  "description": "A quiet library by the fire while it rains outside.",
+  "type": "shader",
+  "file": "shader.frag",
+  "preview": "preview.jpg",
+  "audio": false,
+  "general": {
+    "properties": {
+      "param1": {
+        "type": "slider",
+        "text": "Fire",
+        "min": 0.3,
+        "max": 1.4,
+        "value": 1.0,
+        "order": 1
+      },
+      "param2": {
+        "type": "slider",
+        "text": "Rain",
+        "min": 0.0,
+        "max": 1.5,
+        "value": 1.0,
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Steam and dust",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
+      },
+      "param4": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 4
+      }
+    }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png"
+  ]
+}

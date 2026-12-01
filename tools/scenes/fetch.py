@@ -35,17 +35,22 @@ def main():
     for kind in ("models", "textures", "hdris"):
         for name, size in wanted.get(kind, {}).items():
             base = CACHE / kind / name
-            if (base / ".done").exists():
+            wants_relief = kind == "textures" and not (base / "disp.jpg").exists()
+            if (base / ".done").exists() and not wants_relief:
                 continue
             files = json.loads(get(f"https://api.polyhaven.com/files/{name}"))
+            if kind == "models" and ("gltf" not in files or size not in files["gltf"]):
+                print("no glTF of this size:", name, size, "available:", sorted(files.get("gltf", {})), flush=True)
+                continue
             if kind == "models":
                 entry = files["gltf"][size]["gltf"]
                 save(entry["url"], base / "model.gltf")
                 for relative, extra in entry["include"].items():
                     save(extra["url"], inside(base, relative))
             elif kind == "textures":
-                for key, local in (("Diffuse", "color"), ("nor_gl", "normal"), ("Rough", "rough")):
-                    save(files[key][size]["jpg"]["url"], base / f"{local}.jpg")
+                for key, local in (("Diffuse", "color"), ("nor_gl", "normal"), ("Rough", "rough"), ("Displacement", "disp")):
+                    if key in files:
+                        save(files[key][size]["jpg"]["url"], base / f"{local}.jpg")
             else:
                 save(files["hdri"][size]["hdr"]["url"], base / "sky.hdr")
             (base / ".done").touch()

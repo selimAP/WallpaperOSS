@@ -35,8 +35,9 @@ Item {
         speed: ctl.values._speed !== undefined && view.front.info && view.front.info.type === "shader" ? ctl.values._speed : 1
         running: view.allowAnimation && !ctl.paused && !ctl.unloaded && view.animated
         onTick: {
-            const target = ctl.mouseEnabled && hover.hovered
-                ? Qt.point(hover.point.position.x / view.width, 1 - hover.point.position.y / view.height)
+            // Wallpapers that react to the pointer carry a switch for it in their properties.
+            const target = ctl.mouseEnabled && ctl.values._pointer !== false && pointer.inside
+                ? Qt.point(pointer.position.x / view.width, 1 - pointer.position.y / view.height)
                 : Qt.point(0.5, 0.5)
             const k = Math.min(1, 4 / clock.fps)
             const x = view.mouse.x + (target.x - view.mouse.x) * k
@@ -54,8 +55,9 @@ Item {
         active: !demo && clock.running && ctl.audioReactive && view.front.info !== null && view.front.info.audio === true
     }
 
-    HoverHandler {
-        id: hover
+    PointerWatcher {
+        id: pointer
+        anchors.fill: parent
         enabled: ctl.mouseEnabled
     }
 
@@ -125,6 +127,7 @@ Item {
         case "video": return "VideoWallpaper.qml"
         case "image": return "ImageWallpaper.qml"
         case "web": return "WebWallpaper.qml"
+        case "scene": return "SceneWallpaper.qml"
         }
         return ""
     }

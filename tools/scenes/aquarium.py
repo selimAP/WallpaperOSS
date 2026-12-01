@@ -134,14 +134,20 @@ for x, y, s in ((-0.95, 0.35, 0.45), (1.55, -0.35, 0.5), (-2.2, -0.65, 0.6), (2.
 # carpet of small plants around rocks and wood
 for cx, cy, count in ((-2.0, -0.4, 160), (-0.6, 0.15, 90), (2.0, -0.15, 170), (1.0, 0.75, 120), (0.15, 1.5, 120),
                       (-2.9, 0.2, 100), (3.0, 0.2, 100), (-1.9, 1.0, 80)):
-    for _ in range(count * 3):
-        x, y = random.gauss(cx, 0.28), random.gauss(cy, 0.17)
-        point = Vector((x, y, ground_height(x, y)))
-        for n in range(3):
-            obj = lib.link_object("carpet", leaves[random.choice((0, 1, 1, 3))])
-            obj.matrix_world = (Matrix.Translation(point) @ Matrix.Rotation(random.uniform(0, 6.3), 4, "Z")
-                                @ Matrix.Rotation(random.uniform(-0.9, -0.15), 4, "Y")
-                                @ Matrix.Scale(random.uniform(0.035, 0.08), 4))
+    # low cushions of fine leaves instead of single large ones
+    for _ in range(count // 11):
+        mx, my = random.gauss(cx, 0.28), random.gauss(cy, 0.17)
+        wide, tall = random.uniform(0.07, 0.17), random.uniform(0.035, 0.1)
+        colour = random.choice((0, 1, 1, 3))
+        for _ in range(int(wide * 1500)):
+            r, a = math.sqrt(random.random()) * wide, random.uniform(0, 6.3)
+            x, y = mx + math.cos(a) * r, my + math.sin(a) * r
+            point = Vector((x, y, ground_height(x, y) + tall * (1.0 - (r / wide) ** 2) * random.uniform(0.5, 1.1)))
+            obj = lib.link_object("carpet", leaves[colour])
+            obj.matrix_world = (Matrix.Translation(point) @ Matrix.Rotation(a + random.uniform(-1.2, 1.2), 4, "Z")
+                                @ Matrix.Rotation(random.uniform(-1.2, 0.1), 4, "Y")
+                                @ Matrix.Scale(random.uniform(0.016, 0.036), 4)
+                                @ Matrix.Scale(random.uniform(0.45, 0.75), 4, (0, 1, 0)))
             obj["mask_g"], obj["mask_b"] = 0.35, 0.0
 # moss cushions on the stones and roots
 moss = leaf_material("moss", (0.07, 0.2, 0.015))

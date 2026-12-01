@@ -4,10 +4,14 @@ add_library(wosscore STATIC
     policy.cpp policy.h
     fft.h
     plasma.cpp plasma.h
+    scene/reader.h
+    scene/pkg.cpp scene/pkg.h
+    scene/tex.cpp scene/tex.h
+    scene/sceneimport.cpp scene/sceneimport.h
 )
 set_target_properties(wosscore PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(wosscore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(wosscore PUBLIC Qt6::Core)
+target_link_libraries(wosscore PUBLIC Qt6::Core Qt6::Gui)
 get_target_property(_qsb Qt6::qsb IMPORTED_LOCATION)
 if(NOT _qsb)
     get_target_property(_qsb Qt6::qsb IMPORTED_LOCATION_RELEASE)

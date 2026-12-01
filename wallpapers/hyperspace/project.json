@@ -1,6 +1,6 @@
 {
   "title": "Light Speed",
-  "description": "Stars stretching into streaks on the way through deep space.",
+  "description": "A jump through a tunnel of light. Steer with the pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

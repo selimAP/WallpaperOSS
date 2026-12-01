@@ -1,37 +1,19 @@
 {
   "title": "Rainy Study Desk",
-  "description": "A desk lamp, a plant and a mug beside a rainy window.",
+  "description": "A desk by a rainy window at night. Wipe the glass with your pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
   "audio": false,
   "general": {
     "properties": {
-      "color1": {
-        "type": "color",
-        "text": "Lamp",
-        "value": "#ffcf7d",
-        "order": 0
-      },
-      "color2": {
-        "type": "color",
-        "text": "Wall",
-        "value": "#3b3552",
-        "order": 1
-      },
-      "color3": {
-        "type": "color",
-        "text": "Outside",
-        "value": "#28557a",
-        "order": 2
-      },
       "param1": {
         "type": "slider",
         "text": "Rain",
         "min": 0.0,
-        "max": 2.0,
+        "max": 1.5,
         "value": 1.0,
-        "order": 3
+        "order": 1
       },
       "param2": {
         "type": "slider",
@@ -39,8 +21,20 @@
         "min": 0.0,
         "max": 2.0,
         "value": 1.0,
-        "order": 4
+        "order": 2
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Dust",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 3
       }
     }
-  }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png"
+  ]
 }

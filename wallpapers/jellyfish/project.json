@@ -1,6 +1,6 @@
 {
   "title": "Deep Jellyfish",
-  "description": "Glowing jellyfish pulsing through the dark ocean.",
+  "description": "Jellyfish drifting over a night reef. They light up when your pointer comes close.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
@@ -21,8 +21,8 @@
       },
       "color3": {
         "type": "color",
-        "text": "Deep sea",
-        "value": "#041126",
+        "text": "Light shafts",
+        "value": "#0d4a73",
         "order": 2
       },
       "param1": {
@@ -36,11 +36,23 @@
       "param2": {
         "type": "slider",
         "text": "Jellyfish",
-        "min": 0.3,
+        "min": 0.2,
         "max": 1.0,
         "value": 1.0,
         "order": 4
+      },
+      "param3": {
+        "type": "slider",
+        "text": "Parallax",
+        "min": 0.0,
+        "max": 2.0,
+        "value": 1.0,
+        "order": 5
       }
     }
-  }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png"
+  ]
 }

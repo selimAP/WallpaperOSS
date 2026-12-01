@@ -1,46 +1,33 @@
 {
   "title": "Lighthouse Keeper",
-  "description": "A crooked lighthouse in a storm, with a tiny figure holding a lamp.",
+  "description": "A lighthouse on a rocky headland at dusk. Aim its beam with your pointer.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
   "audio": false,
   "general": {
     "properties": {
-      "color1": {
-        "type": "color",
-        "text": "Storm blue",
-        "value": "#1f3a52",
-        "order": 0
-      },
-      "color2": {
-        "type": "color",
-        "text": "Foam",
-        "value": "#c9d6df",
-        "order": 1
-      },
-      "color3": {
-        "type": "color",
-        "text": "Lamp",
-        "value": "#ffc857",
-        "order": 2
-      },
       "param1": {
         "type": "slider",
-        "text": "Waves",
+        "text": "Beam",
         "min": 0.0,
         "max": 2.0,
         "value": 1.0,
-        "order": 3
+        "order": 1
       },
       "param2": {
         "type": "slider",
-        "text": "Lightning",
+        "text": "Waves",
         "min": 0.0,
-        "max": 1.0,
-        "value": 0.5,
-        "order": 4
+        "max": 3.0,
+        "value": 1.0,
+        "order": 2
       }
     }
-  }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png",
+    "sprites.png"
+  ]
 }

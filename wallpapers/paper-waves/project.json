@@ -1,6 +1,6 @@
 {
   "title": "Paper Waves",
-  "description": "Layered cut paper shaped like rolling waves with soft shadows.",
+  "description": "Layers of cut paper rolling like the sea. Your pointer carries the lamp.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

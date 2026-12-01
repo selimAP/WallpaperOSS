@@ -1,6 +1,6 @@
 {
   "title": "Hex Pulse",
-  "description": "Waves of light travelling across a hexagonal grid, following the cursor.",
+  "description": "Hexagonal pillars rising and glowing in waves. Your pointer sends out rings.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",

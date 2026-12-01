@@ -1,20 +1,28 @@
 #include "library.h"
 #include "config.h"
+#include "scene/pkg.h"
+#include "scene/sceneimport.h"
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QImage>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QPainter>
+#include <QTransform>
 #include <QLibraryInfo>
 #include <QProcess>
 #include <QSet>
 #include <QStandardPaths>
+#include <QTemporaryDir>
 #include <QUrl>
 
 #include <algorithm>
+#include <memory>
 
 namespace woss {
 namespace {
@@ -57,9 +65,12 @@ QJsonObject combo(const char *key, const QString &text, const QString &value, in
 }
 
 /// Settings every wallpaper of a type has, independent of its project.json.
-QJsonArray engineProperties(const QString &type, const QString &file)
+QJsonArray engineProperties(const QString &type, const QString &file, bool interactive)
 {
     QJsonArray list;
+    if (interactive)
+        list.append(QJsonObject{{"key", "_pointer"}, {"type", "bool"}, {"text", tr("Mouse interaction")},
+                                {"value", true}, {"order", 999}});
     if (type == "shader")
         list.append(slider("_speed", tr("Speed"), 0.0, 3.0, 1.0, 1000));
     if (type == "video")
@@ -235,6 +246,9 @@ QVariantMap Wallpaper::toVariant() const
         {"type", type},
         {"source", url(file)},
         {"preview", url(preview)},
+        {"needsImport", needsImport},
+        {"dir", dir},
+        {"compat", compat},
         {"description", description},
         {"textures", textureUrls},
         {"audio", audio},
@@ -283,6 +297,16 @@ std::optional<Wallpaper> loadWallpaper(const QString &directory)
     w.preview = containedFile(directory, project.value("preview").toString());
     w.supported = !w.file.isEmpty()
         && (w.type == "shader" || w.type == "video" || w.type == "image" || w.type == "web");
+    if (w.type == "scene") {
+        // Only converted scenes play. A raw Wallpaper Engine folder is offered for import instead.
+        w.supported = !w.file.isEmpty() && w.file.endsWith(".woss.json");
+        w.needsImport = !w.supported;
+        const QJsonObject compat = project.value("compat").toObject();
+        for (const QJsonValue &item : compat.value("unsupported").toArray())
+            w.compat.append(item.toString());
+        for (const QJsonValue &item : compat.value("notes").toArray())
+            w.compat.append(item.toString());
+    }
     // Never load precompiled shaders from downloaded workshop folders.
     if (w.type == "shader" && directory.contains("/workshop/content/431960/"))
         w.supported = false;
@@ -299,7 +323,9 @@ std::optional<Wallpaper> loadWallpaper(const QString &directory)
     }
 
     w.properties = parseProperties(project.value("general").toObject().value("properties").toObject());
-    for (const QJsonValue &extra : engineProperties(w.type, w.file))
+    // Only shaders get the pointer; those which ignore it say "interactive": false.
+    const bool interactive = w.type == "shader" && project.value("interactive").toBool(true);
+    for (const QJsonValue &extra : engineProperties(w.type, w.file, interactive))
         w.properties.append(extra);
     return w;
 }
@@ -336,6 +362,136 @@ std::optional<Wallpaper> findWallpaper(const QString &id)
     return std::nullopt;
 }
 
+namespace {
+
+/// A preview picture drawn from the layers of a converted scene, for scenes without a preview file.
+bool composePreview(const QString &directory)
+{
+    QFile file(directory + "/scene.woss.json");
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+    const QJsonObject scene = QJsonDocument::fromJson(file.readAll()).object();
+    const double width = scene.value("width").toDouble(1920), height = scene.value("height").toDouble(1080);
+    if (width < 1 || height < 1)
+        return false;
+    const int outWidth = 480, outHeight = qMax(1, int(480.0 * height / width));
+    QImage canvas(outWidth, outHeight, QImage::Format_RGB32);
+    const QJsonArray clear = scene.value("clearColor").toArray();
+    canvas.fill(QColor::fromRgbF(qBound(0.0, clear.at(0).toDouble(), 1.0), qBound(0.0, clear.at(1).toDouble(), 1.0),
+                                 qBound(0.0, clear.at(2).toDouble(), 1.0)));
+    QPainter painter(&canvas);
+    painter.setRenderHint(QPainter::SmoothPixmapTransform);
+    const double k = outWidth / width;
+    bool any = false;
+    for (const QJsonValue &value : scene.value("layers").toArray()) {
+        const QJsonObject layer = value.toObject();
+        if (layer.value("kind").toString() != "image" || !layer.value("visible").toBool(true))
+            continue;
+        const QImage image(containedFile(directory, layer.value("texture").toString()));
+        if (image.isNull())
+            continue;
+        const QJsonArray m = layer.value("matrix").toArray(), size = layer.value("size").toArray();
+        const QTransform world(m.at(0).toDouble(1), m.at(1).toDouble(0), m.at(2).toDouble(0), m.at(3).toDouble(1), m.at(4).toDouble(), m.at(5).toDouble());
+        const double w = size.at(0).toDouble(image.width()), h = size.at(1).toDouble(image.height());
+        QTransform t;
+        t.scale(k, -k);
+        t.translate(0, -height);
+        t = world * QTransform(k, 0, 0, -k, 0, outHeight);
+        painter.setTransform(t);
+        painter.setOpacity(qBound(0.0, layer.value("alpha").toDouble(1.0), 1.0));
+        painter.setCompositionMode(layer.value("blend").toString() == "additive" ? QPainter::CompositionMode_Plus
+                                                                                 : QPainter::CompositionMode_SourceOver);
+        painter.drawImage(QRectF(-w / 2, -h / 2, w, h), image.transformed(QTransform().scale(1, -1)));
+        any = true;
+    }
+    painter.end();
+    return any && canvas.save(directory + "/preview.jpg", "JPG", 86);
+}
+
+QString importScene(const QString &projectDirectory, const QString &packagePath, const QString &fallbackTitle, QString *error)
+{
+    QJsonObject original;
+    if (!projectDirectory.isEmpty()) {
+        QFile file(projectDirectory + "/project.json");
+        if (file.open(QIODevice::ReadOnly) && file.size() < (4 << 20))
+            original = QJsonDocument::fromJson(file.readAll()).object();
+    }
+    QString package = packagePath;
+    if (package.isEmpty() && !projectDirectory.isEmpty()) {
+        const QStringList packages = QDir(projectDirectory).entryList({"*.pkg"}, QDir::Files);
+        if (packages.contains("scene.pkg"))
+            package = projectDirectory + "/scene.pkg";
+        else if (!packages.isEmpty())
+            package = projectDirectory + '/' + packages.first();
+    }
+    const QString title = original.value("title").toString(fallbackTitle);
+
+    scene::PkgArchive archive;
+    std::unique_ptr<scene::FileSource> source;
+    QString sceneFile = original.value("file").toString("scene.json");
+    if (!package.isEmpty()) {
+        if (!archive.open(package, error))
+            return {};
+        source = std::make_unique<scene::PackageSource>(archive);
+        if (!archive.contains(sceneFile))
+            sceneFile = "scene.json";
+    } else if (!projectDirectory.isEmpty()) {
+        source = std::make_unique<scene::DirectorySource>(projectDirectory);
+    } else {
+        *error = tr("Nothing to import.");
+        return {};
+    }
+
+    QString id;
+    const QString target = reserveDirectory(title, &id);
+    if (target.isEmpty()) {
+        *error = tr("Could not create the wallpaper folder.");
+        return {};
+    }
+    scene::SceneReport report;
+    if (!scene::convertScene(*source, sceneFile, target, &report, error)) {
+        QDir(target).removeRecursively();
+        return {};
+    }
+    QJsonObject project{{"title", title}, {"type", "scene"}, {"file", "scene.woss.json"}, {"origin", "wallpaper-engine"}};
+    project.insert("description", original.value("description").toString());
+    if (original.value("general").isObject())
+        project.insert("general", original.value("general"));
+    // Audio reactivity is not implemented, so the scene must not be presented as audio reactive.
+    if (original.value("general").toObject().value("supportsaudioprocessing").toBool())
+        report.unsupported << tr("Audio reactivity (the scene plays without it)");
+    QJsonArray unsupported, notes;
+    for (const QString &item : report.unsupported)
+        unsupported.append(item);
+    for (const QString &item : report.notes)
+        notes.append(item);
+    project.insert("compat", QJsonObject{{"layers", report.layers}, {"particles", report.particles}, {"effects", report.effects},
+                                         {"unsupported", unsupported}, {"notes", notes}});
+    // the preview picture of the original, or one drawn from the scene itself
+    bool hasPreview = false;
+    const QString previewName = original.value("preview").toString();
+    if (!projectDirectory.isEmpty() && !previewName.isEmpty()) {
+        const QString source_ = containedFile(projectDirectory, previewName);
+        const QFileInfo info(source_);
+        if (info.isFile() && info.size() < (24 << 20) && imageSuffixes.contains(info.suffix().toLower())) {
+            const QString name = "preview." + info.suffix().toLower();
+            hasPreview = QFile::copy(source_, target + '/' + name);
+            if (hasPreview)
+                project.insert("preview", name);
+        }
+    }
+    if (!hasPreview && composePreview(target))
+        project.insert("preview", "preview.jpg");
+    if (!writeProject(target, project)) {
+        QDir(target).removeRecursively();
+        *error = tr("Could not write project.json.");
+        return {};
+    }
+    return id;
+}
+
+} // namespace
+
 QString importWallpaper(const QString &path, QString *error)
 {
     QString ignored;
@@ -353,7 +509,20 @@ QString importWallpaper(const QString &path, QString *error)
 
     const QString suffix = info.suffix().toLower();
     QString type;
+    if (suffix == "pkg" && info.isFile()) {
+        const QString folder = info.absolutePath();
+        const bool hasProject = QFileInfo::exists(folder + "/project.json");
+        return importScene(hasProject ? folder : QString(), info.absoluteFilePath(), info.completeBaseName(), error);
+    }
     if (info.isDir()) {
+        // a Wallpaper Engine scene folder is converted, not copied
+        QFile projectFile(info.absoluteFilePath() + "/project.json");
+        if (projectFile.open(QIODevice::ReadOnly) && projectFile.size() < (4 << 20)) {
+            const QJsonObject project = QJsonDocument::fromJson(projectFile.readAll()).object();
+            if (project.value("type").toString().toLower() == "scene" && !project.value("file").toString().endsWith(".woss.json"))
+                return importScene(info.absoluteFilePath(), {}, info.fileName(), error);
+        }
+        projectFile.close();
         if (!loadWallpaper(info.absoluteFilePath())) {
             *error = tr("The folder has no valid project.json.");
             return {};
@@ -414,6 +583,46 @@ QString importWallpaper(const QString &path, QString *error)
     if (!writeProject(target, project))
         return fail(tr("Could not write project.json."));
     return id;
+}
+
+QStringList inspectScene(const QString &path, QString *error)
+{
+    QString ignored;
+    if (!error)
+        error = &ignored;
+    QFileInfo info(path);
+    QString folder = info.isDir() ? info.absoluteFilePath() : info.absolutePath();
+    QString package = info.isFile() && info.suffix().toLower() == "pkg" ? info.absoluteFilePath() : QString();
+    if (package.isEmpty() && QFileInfo::exists(folder + "/scene.pkg"))
+        package = folder + "/scene.pkg";
+    QJsonObject original;
+    QFile projectFile(folder + "/project.json");
+    if (projectFile.open(QIODevice::ReadOnly) && projectFile.size() < (4 << 20))
+        original = QJsonDocument::fromJson(projectFile.readAll()).object();
+    scene::PkgArchive archive;
+    std::unique_ptr<scene::FileSource> source;
+    QString sceneFile = original.value("file").toString("scene.json");
+    if (!package.isEmpty()) {
+        if (!archive.open(package, error))
+            return {};
+        source = std::make_unique<scene::PackageSource>(archive);
+        if (!archive.contains(sceneFile))
+            sceneFile = "scene.json";
+    } else {
+        source = std::make_unique<scene::DirectorySource>(folder);
+    }
+    QTemporaryDir work;
+    scene::SceneReport report;
+    if (!scene::convertScene(*source, sceneFile, work.path(), &report, error))
+        return {};
+    QStringList lines;
+    lines << tr("Image layers: %1").arg(report.layers) << tr("Particle systems: %1").arg(report.particles)
+          << tr("Effects (approximated): %1").arg(report.effects);
+    for (const QString &item : report.unsupported)
+        lines << tr("Not supported: %1").arg(item);
+    for (const QString &item : report.notes)
+        lines << tr("Note: %1").arg(item);
+    return lines;
 }
 
 bool removeWallpaper(const QString &id, QString *error)

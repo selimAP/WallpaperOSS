@@ -1,46 +1,32 @@
 {
   "title": "Spinning Vinyl",
-  "description": "A record turning on a warm wooden table, rings pulse with the music.",
+  "description": "A record turning on a lamplit sideboard, glowing with the music.",
   "type": "shader",
   "file": "shader.frag",
   "preview": "preview.jpg",
   "audio": true,
   "general": {
     "properties": {
-      "color1": {
-        "type": "color",
-        "text": "Label",
-        "value": "#e8604c",
-        "order": 0
-      },
-      "color2": {
-        "type": "color",
-        "text": "Wood",
-        "value": "#7a4a2e",
-        "order": 1
-      },
-      "color3": {
-        "type": "color",
-        "text": "Glow",
-        "value": "#ffd9a0",
-        "order": 2
-      },
       "param1": {
         "type": "slider",
-        "text": "Rotation",
+        "text": "Record speed",
         "min": 0.0,
         "max": 2.0,
         "value": 1.0,
-        "order": 3
+        "order": 1
       },
       "param2": {
         "type": "slider",
-        "text": "Audio sensitivity",
+        "text": "Music lights",
         "min": 0.0,
         "max": 2.0,
         "value": 1.0,
-        "order": 4
+        "order": 2
       }
     }
-  }
+  },
+  "textures": [
+    "scene.jpg",
+    "aux.png"
+  ]
 }

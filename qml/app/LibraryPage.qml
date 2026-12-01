@@ -75,6 +75,44 @@ Item {
                 cellHeight: Math.round(cellWidth * 0.5625) + 40
                 model: page.filtered
                 ScrollBar.vertical: ScrollBar {}
+                boundsBehavior: Flickable.StopAtBounds
+                // rows just outside the view are ready before they scroll in
+                cacheBuffer: cellHeight * 3
+
+                // The built-in wheel steps are far too small for a grid of large tiles: one notch
+                // moves almost a whole row and glides there, a touchpad moves directly and faster.
+                function scrollBy(distance, glided) {
+                    const top = originY
+                    const bottom = originY + Math.max(0, contentHeight - height)
+                    const from = glide.running ? glide.to : contentY
+                    const to = Math.max(top, Math.min(bottom, from + distance))
+                    cancelFlick()
+                    glide.stop()
+                    if (glided) {
+                        glide.from = contentY
+                        glide.to = to
+                        glide.start()
+                    } else {
+                        contentY = to
+                    }
+                }
+                NumberAnimation {
+                    id: glide
+                    target: grid
+                    property: "contentY"
+                    duration: 190
+                    easing.type: Easing.OutCubic
+                }
+                WheelHandler {
+                    target: null
+                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                    onWheel: event => {
+                        if (event.pixelDelta.y !== 0 && Math.abs(event.angleDelta.y) < 120)
+                            grid.scrollBy(-event.pixelDelta.y * 2.5, false)
+                        else if (event.angleDelta.y !== 0)
+                            grid.scrollBy(-event.angleDelta.y / 120 * grid.cellHeight * 0.9, true)
+                    }
+                }
 
                 delegate: Item {
                     id: card
@@ -159,7 +197,7 @@ Item {
         id: fileDialog
         title: qsTr("Import wallpapers")
         fileMode: FileDialog.OpenFiles
-        nameFilters: [qsTr("Wallpaper (*.mp4 *.webm *.mkv *.mov *.avi *.m4v *.ogv *.png *.jpg *.jpeg *.webp *.gif *.bmp *.avif *.svg *.frag *.glsl *.fs project.json)"), qsTr("All files (*)")]
+        nameFilters: [qsTr("Wallpaper (*.mp4 *.webm *.mkv *.mov *.avi *.m4v *.ogv *.png *.jpg *.jpeg *.webp *.gif *.bmp *.avif *.svg *.frag *.glsl *.fs *.pkg project.json)"), qsTr("All files (*)")]
         onAccepted: page.app.importUrls(selectedFiles)
     }
 
